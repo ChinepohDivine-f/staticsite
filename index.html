@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Simple Page</title>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: grid;
+			place-items: center;
+			padding: 24px;
+			background: #f2f1ed;
+			color: #20231f;
+			font-family: "Trebuchet MS", Arial, sans-serif;
+		}
+
+		.card {
+			width: min(680px, 100%);
+			padding: clamp(44px, 8vw, 80px);
+			background: #ffffff;
+			border: 2px solid #20231f;
+			text-align: left;
+		}
+
+		.eyebrow {
+			margin: 0 0 18px;
+			color: #687060;
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 3px;
+			text-transform: uppercase;
+		}
+
+		.title {
+			margin: 0;
+			font-size: clamp(16px, 4vw, 24px);
+			line-height: 0.95;
+			letter-spacing: 0px;
+            margin-bottom: 18px;
+		}
+
+		.description {
+			grid-column: 1 / 4;
+			grid-row: 2;
+			max-width: 480px;
+			margin: 18px auto 26px;
+			color: #2f332b;
+			font-size: 18px;
+			line-height: 1.6;
+			font-family: Georgia, "Times New Roman", serif;
+			text-align: center;
+			animation: quote-in 700ms ease-out both;
+		}
+
+		.highlight {
+			padding: 0 3px;
+			border-bottom: 3px solid currentColor;
+			font-weight: 700;
+			cursor: default;
+			transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+		}
+
+		.known {
+			color: #287a61;
+			background: #dff2e8;
+		}
+
+		.unknown {
+			color: #a45a13;
+			background: #fff0d4;
+		}
+
+		.mystery {
+			color: #7459a6;
+			background: #eee7fa;
+		}
+
+		.highlight:hover {
+			transform: translateY(-2px);
+			filter: saturate(1.25);
+		}
+
+		@keyframes quote-in {
+			from {
+				opacity: 0;
+				transform: translateY(12px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.button {
+			display: inline-block;
+			padding: 15px 22px;
+			background: #ffcf58;
+			color: #20231f;
+			border: 2px solid #20231f;
+			font-size: 13px;
+			font-weight: 800;
+			letter-spacing: 1px;
+			text-decoration: none;
+		}
+
+		.button:hover {
+			background: #b9d9c0;
+		}
+
+		.button:focus-visible {
+			outline: 3px solid #20231f;
+			outline-offset: 4px;
+		}
+        .author a {
+            color: #20231f;
+            text-decoration: none;
+        }
+        .author a:hover {
+            text-decoration: underline;
+        }
+        .quote-mark-left {
+			grid-column: 1;
+			grid-row: 1;
+			justify-self: start;
+            font-size: 48px;
+            line-height: 0.5;
+			font-family: Georgia, "Times New Roman", serif;
+        }
+        .quote-mark-right {
+			grid-column: 3;
+			grid-row: 3;
+			justify-self: end;
+            font-size: 48px;
+            line-height: 0.5;
+			font-family: Georgia, "Times New Roman", serif;
+        }
+		.quote-block {
+			display: grid;
+			grid-template-columns: 1fr minmax(0, 480px) 1fr;
+			align-items: start;
+		}
+        .author {
+			margin: 0;
+            font-size: 14px;
+            color: #687060;
+			font-weight: 700;
+        }
+        .space {
+            height: 24px;
+        }
+	</style>
+</head>
+<body>
+	<main class="card">
+		<div style="text-align: center;">
+			<p class="eyebrow">Wordly</p>
+			<h1 class="title">Quote of the Day</h1>
+		</div>
+        <div class="space"></div>
+		<div class="quote-block">
+			<div class="quote-mark-left">“</div>
+			<p class="description">There are <span class="highlight known">known knowns</span>. These are things we know that we know. There are <span class="highlight unknown">known unknowns</span>. That is to say, there are things that we know we don't know. But there are also <span class="highlight mystery">unknown unknowns</span>. There are things we don't know we don't know.</p>
+			<div class="quote-mark-right">”</div>
+		</div>
+		<p class="author"><a href="https://en.wikipedia.org/wiki/Donald_Rumsfeld" target="_blank">Donald Rumsfeld</a></p>
+		
+	</main>
+</body>
+</html>
